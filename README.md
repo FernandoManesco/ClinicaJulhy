@@ -26,6 +26,37 @@ Na primeira execução o sistema cria `dados/clinica.db` com dados de exemplo (t
 animais e estoque, incluindo um lote vencido e um produto abaixo do mínimo). Para voltar
 ao estado inicial, feche o programa e apague esse arquivo.
 
+## Como usar o app
+
+![Tela inicial](docs/telas/inicio.png)
+
+O menu lateral segue a ordem do atendimento. Um atendimento completo passa por estas telas:
+
+| Passo | Tela | O que fazer |
+|---|---|---|
+| Cadastro | **Tutores e animais** | Cadastre o tutor (nome, CPF, telefone), selecione-o e cadastre os animais. A busca aceita o CPF sozinho ou o CPF com o nome do animal. |
+| 1. Chegada | **Atendimento** | Escolha tutor e animal, escreva a queixa, marque "Emergência" se for o caso e clique em "Registrar chegada". O animal entra na fila correspondente. |
+| 2. Chamada | **Atendimento** | "Chamar próximo animal e abrir prontuário" ocupa um consultório livre e abre o prontuário, já com a consulta incluída. |
+| 3. Diagnóstico | **Prontuários**, aba Diagnóstico | Selecione um item da árvore e clique em "Marcar como Alterado". Os sistemas acima dele também ficam marcados. |
+| 4. Itens | **Prontuários**, aba Medicamentos e procedimentos | Inclua medicamentos (a baixa no estoque é imediata, pelo lote mais antigo) e procedimentos. É possível remover um item ou desfazer a última inclusão. |
+| 5. Alta e pagamento | **Prontuários** | "Dar alta ao animal" libera o consultório e mostra quem é o próximo. Depois, "Fechar prontuário e receber pagamento" pede quem pagou, a forma (PIX, cartão ou dinheiro) e as parcelas. |
+| Conferência | **Pagamentos e consumo** | Pagamentos recebidos, consumo por tutor e animal, e a conferência entre o valor pago em medicamentos e o valor baixado do estoque. |
+
+A tela **Estoque** mostra os produtos, a fila de lotes de cada um e os alertas de estoque
+mínimo. Nela se registra a compra de um lote, o ajuste de inventário e o descarte de lotes
+vencidos. Na tela **Início**, o botão "Simular um atendimento completo" executa os cinco
+passos em uma clínica separada, sem alterar os dados.
+
+| Sala de espera e consultórios | Árvore de diagnóstico |
+|---|---|
+| ![Atendimento](docs/telas/atendimento.png) | ![Diagnóstico](docs/telas/diagnostico.png) |
+
+| Medicamentos e procedimentos | Estoque e lotes |
+|---|---|
+| ![Prontuário](docs/telas/prontuario.png) | ![Estoque](docs/telas/estoque.png) |
+
+As imagens acima foram capturadas em Linux; no Windows a fonte é a Segoe UI.
+
 ## Organização do código
 
 As estruturas de dados genéricas ficam de um lado e as regras da clínica do outro:
