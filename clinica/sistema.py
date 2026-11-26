@@ -182,6 +182,7 @@ class Clinica:
             pagador, prontuario, forma, parcelas, momento
         )
         prontuario.data_fechamento = momento
+        prontuario.inclusoes.limpar()  # fechado: nada mais a desfazer
         self.prontuarios.arquivar(prontuario)
         return pagamento
 

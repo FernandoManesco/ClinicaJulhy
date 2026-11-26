@@ -131,6 +131,29 @@ class Prontuario:
             raise ErroClinica("Item não encontrado no prontuário.")
         return item
 
+    def reconstruir_pilha(self):
+        """Refaz a pilha de inclusões depois de recarregar do banco.
+
+        As duas listas já estão em ordem de sequência; intercala as duas
+        (como no "merge" de listas ordenadas) empilhando da menor para
+        a maior sequência. O(m + p).
+        """
+        self.inclusoes.limpar()
+        percurso_med = iter(self.medicamentos)
+        percurso_proc = iter(self.procedimentos)
+        medicamento = next(percurso_med, None)
+        procedimento = next(percurso_proc, None)
+        while medicamento is not None or procedimento is not None:
+            if procedimento is None or (
+                medicamento is not None
+                and medicamento.sequencia < procedimento.sequencia
+            ):
+                self.inclusoes.empilhar(medicamento)
+                medicamento = next(percurso_med, None)
+            else:
+                self.inclusoes.empilhar(procedimento)
+                procedimento = next(percurso_proc, None)
+
     def desempilhar_ultima_inclusao(self):
         """Tira da pilha a inclusão mais recente que ainda está no prontuário.
 
